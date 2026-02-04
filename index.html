@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>PUTKI CHAOS</title>
+
+  <style>
+    body {
+      margin: 0;
+      overflow: hidden;
+      background: black;
+      font-family: Comic Sans MS, Impact, Arial;
+      cursor: crosshair;
+    }
+
+    h1 {
+      position: fixed;
+      top: 40%;
+      width: 100%;
+      text-align: center;
+      font-size: 4rem;
+      color: white;
+      z-index: 999;
+      text-shadow: 0 0 20px red;
+      animation: shake 0.2s infinite;
+      pointer-events: none;
+    }
+
+    img {
+      position: absolute;
+      width: 180px;
+      animation: spin 1s linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes spin {
+      from { transform: rotate(0deg) scale(0.2); }
+      to { transform: rotate(360deg) scale(1.2); }
+    }
+
+    @keyframes shake {
+      0% { transform: translate(0, 0); }
+      25% { transform: translate(5px, -5px); }
+      50% { transform: translate(-5px, 5px); }
+      75% { transform: translate(5px, 5px); }
+      100% { transform: translate(-5px, -5px); }
+    }
+  </style>
+</head>
+<body>
+
+<h1>YOU ARE A PUTKI</h1>
+
+<script>
+  const images = [
+    "images/cat.png",
+    "images/meme.jpg",
+    "images/goofy.gif",
+    "images/skull.png"
+  ];
+
+  const sounds = [
+    "sounds/vineboom.mp3",
+    "sounds/bruh.mp3",
+    "sounds/metalpipe.mp3"
+  ];
+
+  function random(min, max) {
+    return Math.random() * (max - min) + min;
+  }
+
+  function spawnChaos(x = random(0, window.innerWidth),
+                      y = random(0, window.innerHeight)) {
+
+    // IMAGE
+    const img = document.createElement("img");
+    img.src = images[Math.floor(Math.random() * images.length)];
+    img.style.left = x + "px";
+    img.style.top = y + "px";
+    img.style.width = random(100, 300) + "px";
+    document.body.appendChild(img);
+
+    // SOUND
+    if (sounds.length > 0) {
+      const audio = new Audio(
+        sounds[Math.floor(Math.random() * sounds.length)]
+      );
+      audio.volume = 0.8;
+      audio.play();
+    }
+
+    // BACKGROUND FLASH
+    document.body.style.background =
+      `hsl(${Math.random() * 360}, 100%, 50%)`;
+
+    // REMOVE IMAGE LATER
+    setTimeout(() => {
+      img.remove();
+    }, 4000);
+  }
+
+  // CLICK = CHAOS
+  document.addEventListener("click", (e) => {
+    for (let i = 0; i < 5; i++) {
+      spawnChaos(e.clientX, e.clientY);
+    }
+  });
+
+  // AUTO CHAOS EVERY 700ms
+  setInterval(() => {
+    spawnChaos();
+  }, 700);
+</script>
+
+</body>
+</html>
